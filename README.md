@@ -1,73 +1,36 @@
-# React + TypeScript + Vite
+# dynamic-layout-poc
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A proof of concept for studying dynamic layout behavior driven by user interactions, especially drag-and-drop, resize intent, and container repositioning in React using `dnd-kit`.
 
-Currently, two official plugins are available:
+## Objective
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The main goal of this project is to explore how a layout can respond dynamically to user handlers, allowing items or containers to change position while the interface keeps visual order and interaction feedback clear.
 
-## React Compiler
+This project is not meant to be a final product. It is a technical study focused on experimenting with draggable cards, sortable grids, possible container movement, and future layout sizing strategies based on direct manipulation by the user.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## What is being studied
 
-## Expanding the ESLint configuration
+The proof of concept investigates how to build interactive layouts where users can press, drag, and drop elements while nearby elements automatically reposition to reflect the candidate drop area.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+It also studies how `dnd-kit` can be used as the base interaction engine because the library provides drag-and-drop primitives, sortable presets, collision detection, and support for multiple input methods such as pointer, mouse, touch, and keyboard.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Why dnd-kit
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+`dnd-kit` is a good fit for this study because it is modular, extensible, and oriented around building custom drag-and-drop interfaces rather than forcing a rigid UI model.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Its sortable tools support common layouts such as lists and grids, while its core concepts also allow more advanced cases like multiple sortable containers and cross-container movement.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Current exploration areas
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- Sortable card grids with live repositioning while dragging.
+- Floating drag overlays to improve visual feedback during movement.
+- Dynamic container behavior for future experiments with layout sections and nested drop zones.
+- Input handling with pointer-based interactions and possible keyboard accessibility support.
+- State-driven layout updates in React, where the rendered order comes from application state instead of manual DOM mutation.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Learning goals
+
+- Understand how drag state maps to layout state in React.
+- Compare library-driven sortable behavior with custom pointer-event implementations.
+- Evaluate user experience details such as placeholder behavior, overlay feedback, collision handling, and drop accuracy.
+- Prepare a base for future experiments with dynamic layout sizing and adaptive container organization.
